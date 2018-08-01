@@ -15,8 +15,8 @@ Seneca is a subset of Python designed for authoring smart contracts. It’s synt
 ## Security model
 
 * Data storage sandboxing
-* All execution in same process, not secure.
-* Database executer in same process as interpreter, not secure.
+* All execution in same process, not secure. (TODO)
+* Database executer in same process as interpreter, not secure. (TODO)
 
 ## Performance Optimization
 
