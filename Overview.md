@@ -33,7 +33,7 @@ execute_contract() is a convenience wrapper function around the recursive _execu
 * global_run_data - this dictionary has metadata about the main smart contract (submitted by a user):
   * Who submitted it (i.e. what public key)
   * What the contract’s id is (determined by Cilantro)
-  * mportant: If the executed contract imports other contracts, _execute_contract() will recurse and global_run_data will be passed to those dependencies unchanged.
+  * Important: If the executed contract imports other contracts, _execute_contract() will recurse and global_run_data will be passed to those dependencies unchanged.
 * this_contract_run_data - this includes context about the current smart contract:
   * Similar to global_run_data, for the main contract it will be the exact same data.
   * If the executed contract imports other contracts, _execute_contract() will recurse and this_contract_run_data will have metadata for the dependency, it won’t be the same as global_run_data.
