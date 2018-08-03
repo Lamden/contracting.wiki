@@ -10,3 +10,5 @@ if this.now > expiration_date:
 ```
 assert sender == this.author, 'You do not have permissions to access this method.'
 ```
+
+#### caller - the wallet address of whoever / whatever is calling the contract at the current context level. This may be the author (on contract creation), the sender (on method invocation), or another smart contract (on import or chained execution).
