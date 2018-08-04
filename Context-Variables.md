@@ -17,12 +17,7 @@ When your smart contract is executed, it imports `currency` and runs the method 
 
 Along with the arguments `'carl' and 100,` a `Context` object is passed to the smart contract executer. From this object, a number of variables are exposed.
 
-TODO: finish this
-
 ### At a Glance
-
-You can access a `Context` object at runtime which allows you to reference important information about the origin 
-of a transaction. 
 
 Each `Context` object has the following properties and methods:
 * `call_stack`
