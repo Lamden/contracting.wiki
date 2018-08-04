@@ -1,4 +1,4 @@
-## Accessing Context Variables
+## Detailed Explanation
 
 For access control and many other applications, you will want to access certain attributes about the individual or smart contract that is accessing the methods on your own contract. We call these variables `Context` variables.
 
