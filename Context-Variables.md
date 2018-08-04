@@ -1,6 +1,6 @@
 ## Detailed Explanation
 
-For access control and many other applications, you will want to access certain attributes about the individual or smart contract that is accessing the methods on your own contract. We call these variables `Context` variables.
+For access control and many other applications, you will want to know certain attributes about the individual or smart contract that is invoking the methods on your own contract. We call these variables `Context` variables.
 
 Because every transaction on the Seneca system is technically a smart contract itself, we create a list of the contracts that are called at runtime that you can access with special variable names.
 
