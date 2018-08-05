@@ -38,3 +38,32 @@ OP_EQUALVERIFY
 OP_CHECKSIG
 ```
 
+Compare these two methods to Seneca:
+
+```
+import tau
+tau.send('stu', 100)
+```
+
+Which of these three makes most sense?
+
+### Everything is a Smart Contract
+
+The quickest way to get up to speed with Seneca is to understand that every transaction into the system is actually a smart contract. Some smart contracts live forever on the blockchain for others to use, while others are destroyed after they are done executing. This differs than Solidity or Bitcoin Script where smart contracts are submitted and then acted upon through transactions.
+
+Ethereum only lets you access a single method at a time with a transaction into the system. But with Seneca, because everything is a smart contract, you can do things like this in a single submission to the network:
+
+```
+import contract_1
+import contract_2
+import token_1
+import token_2
+
+contract_1.method('howdy')
+contract_2.method('partner')
+
+token_1.send('stu', 50)
+token_2.send('carl', 400)
+```
+
+A single smart contract executes four methods on the blockchain. With Ethereum, you will have to submit four separate transactions or pay higher transaction fees by creating and submitting a smart contract that will live forever on the blockchain.
