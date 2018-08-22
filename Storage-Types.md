@@ -124,3 +124,28 @@ l = hlist('orders', int)
 l.extend([1, 2, 3, 4, 5])
 assert l[4] == 5
 ```
+
+### Table
+Table types map a key to a Python dictionary. This is different than an hmap because you are given a primary key to access rows on default. This method is also faster than using nested hmaps.
+
+```
+t = table('people', {'name': str, 'balance': int, 'transfers': int})
+t.set('stu', {'name': 'stu', 'balance': 1000, 'transfers': 0})
+```
+
+You can also `get` and `set` values as a subset of the total schema.
+
+```
+stu_balance = t.get('stu', ('balance',))
+assert stu_balance == 1000
+```
+
+As always, you can reference other storage types such as hmaps and hlists in tables, which makes it powerful for a wide range of applications.
+
+```
+t = table('order_book', int, {'total': int, 'orders': hlist(None, int)})
+t.set(100, {'total': 0, 'orders':hlist('100', int)})
+r = t.get(100)
+t['orders'].push(1000)
+t['total'] += 1000
+```
