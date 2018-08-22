@@ -1,4 +1,3 @@
-# Seneca Storage Datatypes
 ### Key Concepts
 
 ##### Prefixes
