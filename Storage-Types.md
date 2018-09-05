@@ -149,3 +149,110 @@ r = t.get(100)
 t['orders'].push(1000)
 t['total'] += 1000
 ```
+
+### Ranked
+
+Ranked sets keeps a score for each value it stores which allows inline ranking of items. This is perfect for voting systems on the blockchain.
+
+###### add(member, score)
+
+Adds a value and assigns it a score.
+
+```
+r = ranked('votes')
+r.add('stu', 1)
+```
+
+###### delete(member)
+
+Deletes a member by a set. All members must be unique!
+
+```
+r = ranked('votes')
+r.add('stu', 1)
+r.delete('stu')
+```
+
+###### get_max()
+
+Returns the highest scoring member.
+
+```
+r = ranked('votes')
+r.add('stu', 1)
+r.add('davis', 2)
+assert r.get_max() == 'davis'
+```
+
+###### get_min()
+
+Returns the lowest scoring member
+
+```
+r = ranked('votes')
+r.add('stu', 1)
+r.add('davis', 2)
+assert r.get_min() == 'stu'
+```
+
+###### pop_max()
+
+Returns the highest scoring member and removes it from the set.
+
+```
+r = ranked('votes')
+r.add('stu', 1)
+r.add('davis', 2)
+
+s = r.pop_max()
+assert s == 'stu'
+assert r.get_max() == 'davis'
+```
+
+###### pop_min()
+
+Returns the lowest scoring member and removes it from the set.
+
+```
+r = ranked('votes')
+r.add('stu', 1)
+r.add('davis', 2)
+
+d = r.pop_min()
+assert d == 'davis'
+assert r.get_max() == 'stu'
+```
+
+###### score(member)
+
+Returns the rank of a member in the set.
+
+```
+r = ranked('votes')
+r.add('falcon', 155)
+
+_s = r.score('falcon')
+
+assert _s == 155
+```
+
+###### increment(member, i)
+
+Increments the score of the member by i. If the member is not in the set, it adds it and increments the score by i starting at score 0.
+
+```
+r = ranked('votes')
+
+r.add('falcon', 155)
+r.increment('falcon', 100)
+
+_s = r.score('falcon')
+
+assert _s == 255
+
+r.increment('raghu', 123)
+
+_sr = r.score('raghu')
+
+assert _sr == 123
+```
