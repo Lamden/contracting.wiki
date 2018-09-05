@@ -33,7 +33,6 @@ assert m['stu'] == 100
 You can nest hmaps within each other to make interesting data structures. To do this, you do something like this:
 ```
 m = hmap('balances', str, hmap(None, str, int))
-m['stucoin'] = hmap('stucoin', str, int)
 m['stucoin']['carl'] = 1000000
 ```
 
