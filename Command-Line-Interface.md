@@ -34,7 +34,8 @@ $ seneca -r <file_name>.sen.py
 ### Publish a contract
 Author and sender are optional. This will be changed in the future by requiring login or equivalent mechanism.
 ```
-$ seneca -p <file_name>.sen.py -n <name_of_contract> --author <your_name> --sender <your_name>
+$ seneca -p <file_name>.sen.py -n <name_of_contract> \
+         --author <your_name> --sender <your_name>
 ```
 
 ### Delete a submitted contract
